@@ -1,0 +1,61 @@
+question,intent
+cuántas unidades tenemos de Sol del Norte,existencias
+inventario de jugos en Delicias,existencias
+qué hay en almacén de Aqua Viva en Juárez,existencias
+existencia del artículo LA0002,existencias
+cuánto stock hay de panificación en Chihuahua,existencias
+dame las existencias de La Huerta en Parral,existencias
+qué se agotó en Parral,faltantes
+productos que faltan de Valle Dorado,faltantes
+qué está debajo del mínimo en Juárez de bebidas,faltantes
+lista de lo que hay que surtir de lácteos,faltantes
+artículos sin stock en Chihuahua,faltantes
+faltantes de panificación,faltantes
+dónde hay exceso de jugos,sobrantes
+sobreinventario en Delicias,sobrantes
+qué sobra de Don Trigo en Chihuahua,sobrantes
+artículos sobre el máximo de abarrotes,sobrantes
+demasiado inventario de Frescura en Juárez,sobrantes
+sobrantes de lácteos en Parral,sobrantes
+lotes que vencen esta semana,por_caducar
+qué caduca en los próximos 10 días en Juárez,por_caducar
+productos por vencer de Frescura,por_caducar
+qué lácteos están a punto de caducar en Delicias,por_caducar
+caducidad próxima de jugos en Parral,por_caducar
+lotes que caducan en 3 semanas,por_caducar
+qué ya venció en Chihuahua,caducados
+lotes expirados de jugos,caducados
+productos vencidos de Sol del Norte en Juárez,caducados
+mercancía caducada en almacén de Delicias,caducados
+qué panificación ya caducó,caducados
+hay lotes vencidos de bebidas,caducados
+ventas por canal de esta semana,ventas_por_canal
+cuánto se vendió en autoservicio de Aqua Viva,ventas_por_canal
+importe de venta por canal en Chihuahua,ventas_por_canal
+ventas de mayoreo contra detalle de lácteos,ventas_por_canal
+desglose de canales de venta de los últimos 60 días,ventas_por_canal
+ventas institucionales de Don Trigo,ventas_por_canal
+top 5 de productos en Parral,mas_vendidos
+los que más salen de Valle Dorado,mas_vendidos
+productos con mayor venta de jugos este mes,mas_vendidos
+ranking de botanas más vendidas,mas_vendidos
+qué artículo se vende más en Delicias,mas_vendidos
+mejores productos de Frescura,mas_vendidos
+qué descuadres hubo en Juárez,diferencias_conteo
+diferencias entre sistema y conteo físico de bebidas,diferencias_conteo
+ajustes del inventario físico de La Huerta,diferencias_conteo
+qué no cuadra en el conteo de Chihuahua,diferencias_conteo
+diferencias de conteo de Aqua Viva,diferencias_conteo
+resultado del último inventario físico,diferencias_conteo
+qué está comprometido de jugos,comprometido
+disponible para vender en Delicias,comprometido
+stock apartado de Sol del Norte,comprometido
+cuánto hay reservado para pedidos de clientes en Juárez,comprometido
+comprometido de botanas en Parral,comprometido
+inventario libre de Valle Dorado,comprometido
+qué viene en camino de Frescura,en_transito
+órdenes de compra de lácteos por recibir,en_transito
+mercancía en tránsito a Delicias,en_transito
+qué está pendiente de recibir de Don Trigo,en_transito
+qué le pedimos al proveedor para Parral,en_transito
+lo que va a llegar de bebidas,en_transito

@@ -1,0 +1,171 @@
+# Business ontology for the inventory assistant.
+#
+# Every intent links natural-language rules (cues), training examples for the neural
+# classifier, and exactly one verified query from the catalog in queries.py.
+# Nothing outside this file can be executed: the LLM can only choose among these intents.
+#
+# Example queries are written in Spanish because the end users ask in Spanish.
+
+version: 1
+
+defaults:
+  days: 30            # default window for expiry and sales questions
+  top_n: 10
+
+# Short codes that are also common Spanish words ("del", "par") are deliberately left out.
+warehouse_aliases:
+  JRZ: [juarez, cd juarez, ciudad juarez, jrz]
+  CHI: [chihuahua, chih]
+  DEL: [delicias]
+  PAR: [parral, hidalgo del parral]
+
+intents:
+  existencias:
+    description: Stock on hand by item, brand, product line or branch.
+    rule: "Si el usuario pregunta cuánto hay, qué hay o el inventario actual, es una consulta de existencias."
+    cues: [existencia, existencias, cuanto hay, cuantos hay, inventario actual, stock, que tenemos, disponible en almacen]
+    query: stock_on_hand
+    examples:
+      - cuánto hay de Valle Dorado en Juárez
+      - existencias de lácteos en Chihuahua
+      - qué inventario tenemos de botanas
+      - dame el stock de la marca Frescura
+      - cuántas piezas hay del código JU0001
+      - inventario actual de Delicias
+      - muéstrame las existencias de bebidas en Parral
+      - qué tenemos de Don Trigo
+
+  faltantes:
+    description: Items whose stock is below the minimum level.
+    rule: "Si el usuario habla de lo que falta, está agotado o por debajo del mínimo, es una consulta de faltantes."
+    cues: [faltante, faltantes, falta, faltan, agotado, agotados, bajo minimo, debajo del minimo, sin stock, por surtir]
+    query: shortages
+    examples:
+      - dame lo faltante en Juárez
+      - qué productos están por debajo del mínimo
+      - faltantes de la marca Sol del Norte
+      - qué se nos está acabando en Chihuahua
+      - artículos agotados de jugos
+      - qué hay que surtir en Delicias
+      - lista de faltantes de abarrotes en Parral
+      - productos bajo mínimo de La Huerta
+
+  sobrantes:
+    description: Items whose stock is above the maximum level.
+    rule: "Si el usuario habla de exceso, sobreinventario o lo que sobra, es una consulta de sobrantes."
+    cues: [sobrante, sobrantes, sobra, exceso, sobreinventario, arriba del maximo, sobre el maximo, demasiado inventario]
+    query: surplus
+    examples:
+      - qué tenemos de sobra en Juárez
+      - sobrantes de la marca Aqua Viva
+      - productos con exceso de inventario
+      - dónde hay sobreinventario de lácteos
+      - artículos arriba del máximo en Chihuahua
+      - qué traemos de más en Parral
+      - exceso de botanas en Delicias
+      - sobrantes de Valle Dorado
+
+  por_caducar:
+    description: Batches that expire within the next N days and still have stock.
+    rule: "Si el usuario pregunta qué está por vencer o caducar pronto, es una consulta de próximos a caducar."
+    cues: [por caducar, por vencer, proximos a caducar, a punto de caducar, vence pronto, caducan, vencen, caducidad proxima]
+    query: expiring_soon
+    examples:
+      - qué está por caducar en Juárez
+      - productos que vencen en los próximos 15 días
+      - lotes próximos a caducar de lácteos
+      - qué caduca este mes en Chihuahua
+      - jugos a punto de vencer
+      - qué se nos va a echar a perder pronto
+      - caducidades de la semana en Delicias
+      - lotes por vencer de Sol del Norte
+
+  caducados:
+    description: Batches already past their expiry date that still have stock.
+    rule: "Si el usuario pregunta por lo que ya caducó o venció, es una consulta de caducados."
+    cues: [caducado, caducados, ya caduco, ya vencio, vencidos, vencido, expirado, expirados]
+    query: expired
+    examples:
+      - qué productos ya caducaron
+      - lotes vencidos en Juárez
+      - caducados de la marca Frescura
+      - mercancía expirada en Parral
+      - qué tenemos vencido de lácteos
+      - productos con caducidad vencida en Chihuahua
+      - lotes caducados que siguen en almacén
+      - hay algo vencido en Delicias
+
+  ventas_por_canal:
+    description: Sales amount and units by sales channel over the last N days.
+    rule: "Si el usuario pregunta cuánto se vendió por canal, es una consulta de ventas por canal."
+    cues: [por canal, canal de venta, canales, mayoreo, detalle, autoservicio, institucional, ventas por canal]
+    query: sales_by_channel
+    examples:
+      - ventas por canal del último mes
+      - cuánto vendimos en mayoreo y en detalle
+      - ventas por canal de la marca La Huerta
+      - cómo van las ventas de autoservicio
+      - venta por canal de jugos en los últimos 15 días
+      - qué canal vende más en Juárez
+      - comparativo de canales de venta
+      - ventas institucionales de este mes
+
+  mas_vendidos:
+    description: Top-selling items by units over the last N days.
+    rule: "Si el usuario pregunta qué se vende más o los productos top, es una consulta de más vendidos."
+    cues: [mas vendido, mas vendidos, top, se vende mas, mejores productos, los que mas salen, mayor venta, ranking]
+    query: top_sellers
+    examples:
+      - productos más vendidos del mes
+      - qué es lo que más sale en Juárez
+      - top 10 de ventas de bebidas
+      - los artículos con mayor venta de Don Trigo
+      - ranking de productos en Chihuahua
+      - qué se vende más de lácteos
+      - mejores productos de la semana
+      - lo más vendido en los últimos 60 días
+
+  diferencias_conteo:
+    description: Differences between system stock and the latest physical count.
+    rule: "Si el usuario pregunta por diferencias, descuadres o el conteo físico, es una consulta de diferencias de conteo."
+    cues: [diferencia, diferencias, descuadre, descuadres, conteo, conteo fisico, inventario fisico, no cuadra, ajuste]
+    query: count_differences
+    examples:
+      - diferencias de la marca Valle Dorado en Juárez
+      - qué no cuadró en el último conteo
+      - descuadres del inventario físico en Chihuahua
+      - diferencias de conteo de lácteos
+      - productos con diferencia entre sistema y físico
+      - resultado del conteo en Parral
+      - qué ajustes salieron en Delicias
+      - diferencias del último inventario
+
+  comprometido:
+    description: Committed stock (open sales orders) versus stock actually available.
+    rule: "Si el usuario pregunta qué está comprometido, apartado o realmente disponible para vender, es una consulta de comprometido."
+    cues: [comprometido, comprometidos, apartado, apartados, pedidos de clientes, disponible para vender, libre, reservado]
+    query: committed_vs_available
+    examples:
+      - qué tenemos comprometido en Juárez
+      - inventario apartado para pedidos de clientes
+      - cuánto está libre para vender de Frescura
+      - comprometido contra disponible de lácteos
+      - qué está reservado en Chihuahua
+      - disponible real de la marca Aqua Viva
+      - qué podemos vender sin afectar pedidos
+      - stock comprometido en Parral
+
+  en_transito:
+    description: Purchase quantities ordered from suppliers that have not arrived yet.
+    rule: "Si el usuario pregunta qué viene en camino o lo pedido al proveedor, es una consulta de mercancía en tránsito."
+    cues: [en transito, en camino, por llegar, pedido al proveedor, ordenes de compra, viene en camino, ya se pidio, pendiente de recibir]
+    query: on_order
+    examples:
+      - qué viene en camino para Juárez
+      - mercancía en tránsito de lácteos
+      - qué le pedimos al proveedor de Sol del Norte
+      - órdenes de compra pendientes de recibir
+      - qué está por llegar a Chihuahua
+      - ya se pidió jugo de naranja
+      - pedidos de compra abiertos de botanas
+      - qué falta por recibir en Parral
